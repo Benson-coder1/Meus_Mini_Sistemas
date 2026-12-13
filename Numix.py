@@ -115,6 +115,16 @@ feedback_erro=ImageTk.PhotoImage(feedback_erro)
 lbl_erro = Label(frame_feedback,image=feedback_erro, bg="white")
 lbl_erro.place_forget()
 
+
+#---------------Intervalo digitado invalido----------------
+caminho6=os.path.join(BASE_DIR,"error-circle.png")
+feedback_erro2 = Image.open(caminho6)
+feedback_erro2=feedback_erro2.resize((25,25))
+feedback_erro2=ImageTk.PhotoImage(feedback_erro2)
+
+lbl_erro2 = Label(frame_feedback,image=feedback_erro2, bg="white")
+lbl_erro2.place_forget()
+
 #------------Funcoes---------------------
 
 t=4
@@ -130,7 +140,8 @@ def tentar():
        
         if meu_valor > 50:
             lbl_feedback["text"]="Tente um valor entre 1 e 50"
-            lbl_erro.place(x=5, y=35)
+            lbl_erro2.place(x=5, y=35)
+            lbl_erro.place_forget()
             lbl_certo.place_forget()
             lbl_cima.place_forget()
             lbl_baixo.place_forget()          
@@ -140,6 +151,7 @@ def tentar():
             lbl_certo.place(x=5, y=35)
             lbl_baixo.place_forget()
             lbl_erro.place_forget()
+            lbl_erro2.place_forget()
             lbl_cima.place_forget()
             lbl_feedback["text"]="Acertou"
             resposta = messagebox.askyesno("Confirmação", "Parabéns você Acertou.\nDeseja Continuar?")
@@ -150,6 +162,7 @@ def tentar():
                         lbl_feedback["text"]="Desta Vez veremos!"
                         lbl_certo.place_forget()
                         comp = randint(1, 50)
+                        lbl_erro2.place_forget()
                         lbl_cima.place_forget()
                         lbl_erro.place_forget()
                         lbl_baixo.place_forget()
@@ -166,6 +179,7 @@ def tentar():
                         lbl_feedback["text"]="Tente um valor mais alto"
                         lbl_cima.place(x=5, y=35)
                         lbl_erro.place_forget()
+                        lbl_erro2.place_forget()
                         lbl_baixo.place_forget()
                         lbl_certo.place_forget()
                         t =t-1
@@ -177,6 +191,7 @@ def tentar():
                         lbl_certo.place_forget()
                         lbl_cima.place_forget()
                         lbl_erro.place_forget()
+                        lbl_erro2.place_forget()
                         t =t-1
                         lbl_restantes["text"] =f"{t} tentativas restantes"
                         
@@ -194,6 +209,7 @@ def tentar():
                         lbl_certo.place_forget()
                         lbl_cima.place_forget()
                         lbl_erro.place_forget()
+                        lbl_erro2.place_forget()
                         lbl_baixo.place_forget()
                         entry.delete(0,END)
                         
@@ -211,6 +227,7 @@ def tentar():
         lbl_certo.place_forget()
         lbl_erro.place(x=5, y=35)
         lbl_cima.place_forget()
+        lbl_erro2.place_forget()
         lbl_baixo.place_forget()
 
 
